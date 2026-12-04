@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Study Planner</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        li {
+            padding: 14px;
+            margin: 10px 0;
+            background: #f3f4f6;
+            border-radius: 8px;
+        }
+
+        a {
+            margin-left: 10px;
+            text-decoration: none;
+            color: #4338ca;
+        }
+
+        .completed {
+            color: green;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Student Study Planner</h1>
+    <p>Plan your study tasks and achieve your goals!</p>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task"
+               placeholder="Enter your study task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>My Study Tasks</h2>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <span class="{{ 'completed' if task.completed else '' }}">
+                {{ task.name }}
+            </span>
+
+            {% if not task.completed %}
+            <a href="/complete/{{ loop.index0 }}">Complete</a>
+            {% endif %}
+
+            <a href="/delete/{{ loop.index0 }}">Delete</a>
+        </li>
+        {% else %}
+        <p>No tasks yet. Add your first task!</p>
+        {% endfor %}
+    </ul>
+
+</div>
+</body>
+</html>

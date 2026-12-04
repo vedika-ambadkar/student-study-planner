@@ -1,0 +1,14 @@
+[
+    {
+        "name": "student study hours",
+        "completed": false
+    },
+    {
+        "name": "student marks",
+        "completed": false
+    },
+    {
+        "name": "student time of study",
+        "completed": true
+    }
+]

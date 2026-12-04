@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Study Planner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4fb;
+    color: #25243a;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #5869dc, #69439c);
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.tagline {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #e2e2ff;
+}
+
+.sidebar nav {
+    margin-top: 45px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: rgba(255,255,255,0.22);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+    width: calc(100% - 245px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 29px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.add-button {
+    background: #5869dc;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* QUOTE */
+
+.quote {
+    background: #eae9fa;
+    padding: 20px;
+    border-left: 4px solid #5869dc;
+    border-radius: 9px;
+    margin-bottom: 22px;
+    font-style: italic;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    padding: 25px;
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 14px;
+}
+
+.purple {
+    background: linear-gradient(120deg, #5c72df, #7043a0);
+}
+
+.pink {
+    background: linear-gradient(120deg, #e65bc8, #ee526b);
+}
+
+.blue {
+    background: linear-gradient(120deg, #389ce9, #04c8dd);
+}
+
+.green {
+    background: linear-gradient(120deg, #36d78c, #20d8bb);
+}
+
+/* STREAK */
+
+.streak {
+    background: linear-gradient(100deg, #ffda43, #f4a929);
+    padding: 18px 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    color: #3c3214;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+
+.section {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    scroll-margin-top: 20px;
+}
+
+/* CALENDAR */
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day {
+    background: #f2f4f8;
+    padding: 16px 12px;
+    min-height: 110px;
+    border-radius: 12px;
+}
+
+.day.today {
+    border: 2px solid #5869dc;
+    background: #eeeeff;
+}
+
+.day strong {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.day span {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.day small {
+    display: block;
+    margin-top: 9px;
+    color: #5869dc;
+}
+
+/* TASK FORM */
+
+.task-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.task-form input,
+.task-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.task-form button {
+    grid-column: 1 / -1;
+    padding: 13px;
+    background: #5869dc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* TASK LIST */
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f6f7fb;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.task-info {
+    min-width: 0;
+}
+
+.task-info h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.task-info p {
+    font-size: 12px;
+    color: #777;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #16a36a;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    border: none;
+    padding: 8px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.done {
+    background: #20ae77;
+}
+
+.delete {
+    background: #e45768;
+}
+
+.priority {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #e8e9fa;
+    color: #514bb0;
+}
+
+/* TIMER */
+
+.timer-box {
+    background: linear-gradient(120deg, #596de0, #71449c);
+    padding: 35px 15px;
+    border-radius: 14px;
+    color: white;
+    text-align: center;
+}
+
+.timer-box h3 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+#timer {
+    font-size: 65px;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.timer-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* NOTES AND ANALYTICS */
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    resize: vertical;
+    font-family: Arial;
+}
+
+.progress-bg {
+    width: 100%;
+    background: #e9e9f1;
+    height: 16px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #5869dc, #28d6a1);
+    height: 100%;
+    border-radius: 20px;
+}
+
+.save-note {
+    background: #5869dc;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.empty {
+    color: #888;
+    padding: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .calendar {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar nav {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .calendar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task-form {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    #timer {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        📚 Study Planner<br>
+        -- My Study Plan
+    </div>
+
+    <p class="tagline">Learn. Note. Review.</p>
+
+    <nav>
+        <a href="#dashboard" class="active">📊 Dashboard</a>
+        <a href="#topics">📚 Topics</a>
+        <a href="#notes">📝 Notes</a>
+        <a href="#review">🔄 Review</a>
+        <a href="#analytics">📈 Analytics</a>
+        <a href="#calendar">📅 Calendar</a>
+        <a href="#pomodoro">⏱️ Focus Timer</a>
+    </nav>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <!-- HEADER -->
+
+    <header class="topbar" id="dashboard">
+        <h1>Dashboard</h1>
+
+        <button class="add-button"
+                onclick="document.getElementById('task').focus(); document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+            + Add Task
+        </button>
+    </header>
+
+    <div class="quote">
+        "Learning never exhausts the mind." - Leonardo da Vinci
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card purple">
+            <h3>{{ total }}</h3>
+            <p>Total Topics</p>
+        </div>
+
+        <div class="stat-card pink">
+            <h3>{{ completed }}</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card blue">
+            <h3>{{ study_hours }}</h3>
+            <p>Planned Study Hours</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>{{ progress }}%</h3>
+            <p>Completion Rate</p>
+        </div>
+
+    </div>
+
+    <!-- STREAK -->
+
+    <div class="streak">
+        🔥 {{ completed }} tasks completed. Keep learning every day!
+    </div>
+
+    <!-- CALENDAR -->
+
+    <section class="section" id="calendar">
+
+        <h2>📅 Weekly Calendar</h2>
+
+        <div class="calendar">
+
+            {% for day in week_days %}
+
+            <div class="day {% if day.is_today %}today{% endif %}">
+
+                <strong>{{ day.name }}</strong>
+
+                <span>{{ day.number }}</span>
+
+                <small>{{ day.count }} study tasks</small>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- POMODORO TIMER -->
+
+    <section class="section" id="pomodoro">
+
+        <h2>⏱️ Pomodoro Timer</h2>
+
+        <div class="timer-box">
+
+            <h3>Focus Session</h3>
+
+            <div id="timer">25:00</div>
+
+            <div class="timer-buttons">
+
+                <button onclick="startTimer()">▶ Start</button>
+
+                <button onclick="pauseTimer()">⏸ Pause</button>
+
+                <button onclick="resetTimer()">🔄 Reset</button>
+
+            </div>
+
+            <p id="timer-message">Stay focused and keep learning!</p>
+
+        </div>
+
+    </section>
+
+    <!-- TOPICS AND TASKS -->
+
+    <section class="section" id="topics">
+
+        <h2>📚 Add Study Topic / Task</h2>
+
+        <form action="/add" method="POST" class="task-form">
+
+            <input
+                type="text"
+                name="task"
+                id="task"
+                placeholder="Enter topic or task name"
+                required
+            >
+
+            <input
+                type="text"
+                name="subject"
+                placeholder="Subject (Java, Python, DBMS...)"
+                required
+            >
+
+            <div>
+                <label>Study Date</label>
+                <input
+                    type="date"
+                    name="study_date"
+                    value="{{ today }}"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Study Hours</label>
+                <input
+                    type="number"
+                    name="hours"
+                    min="0"
+                    max="24"
+                    step="0.5"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <select name="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <button type="submit">+ Add Study Task</button>
+
+        </form>
+
+        <h2>My Study Tasks</h2>
+
+        {% for task in tasks %}
+
+        <div class="task">
+
+            <div class="task-info">
+
+                <h3 class="{% if task.completed %}completed{% endif %}">
+                    {{ task.name }}
+                </h3>
+
+                <p>
+                    📚 {{ task.subject }}
+                    &nbsp; | &nbsp;
+                    📅 {{ task.date }}
+                    &nbsp; | &nbsp;
+                    ⏱️ {{ task.hours }} hours
+                </p>
+
+                <br>
+
+                <span class="priority">
+                    {{ task.priority }} Priority
+                </span>
+
+                {% if task.completed %}
+                    <span style="color:#16a36a;font-size:12px;">
+                        ✓ Completed
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <div class="task-actions">
+
+                {% if not task.completed %}
+
+                <form action="/complete/{{ loop.index0 }}" method="POST">
+                    <button class="done" type="submit">
+                        ✓ Done
+                    </button>
+                </form>
+
+                {% endif %}
+
+                <form action="/delete/{{ loop.index0 }}" method="POST"
+                      onsubmit="return confirm('Delete this task?')">
+
+                    <button class="delete" type="submit">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No study tasks yet. Add your first task!
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- NOTES -->
+
+    <section class="section" id="notes">
+
+        <h2>📝 My Study Notes</h2>
+
+        <p style="margin-bottom:15px;color:#777;">
+            Write and save your important study notes here.
+        </p>
+
+        <textarea id="studyNotes"
+                  placeholder="Write your Java, Python, DBMS or other study notes here..."></textarea>
+
+        <button class="save-note" onclick="saveNotes()">
+            Save Notes
+        </button>
+
+        <p id="note-message"
+           style="margin-top:10px;color:green;"></p>
+
+    </section>
+
+    <!-- REVIEW -->
+
+    <section class="section" id="review">
+
+        <h2>🔄 Completed Tasks</h2>
+
+        {% for task in tasks %}
+
+            {% if task.completed %}
+
+            <div class="task">
+                <div class="task-info">
+                    <h3 class="completed">{{ task.name }}</h3>
+                    <p>{{ task.subject }} | {{ task.date }}</p>
+                </div>
+                <span style="color:green;">✓ Done</span>
+            </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="empty">No completed tasks yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- ANALYTICS -->
+
+    <section class="section" id="analytics">
+
+        <h2>📈 Study Analytics</h2>
+
+        <p>Total Study Tasks: <strong>{{ total }}</strong></p>
+
+        <p style="margin-top:12px;">
+            Completed Tasks: <strong>{{ completed }}</strong>
+        </p>
+
+        <p style="margin-top:12px;">
+            Pending Tasks: <strong>{{ pending }}</strong>
+        </p>
+
+        <p style="margin-top:12px;">
+            Overall Progress: <strong>{{ progress }}%</strong>
+        </p>
+
+        <div class="progress-bg">
+            <div class="progress-fill"
+                 style="width:{{ progress }}%;">
+            </div>
+        </div>
+
+        <p>Keep going! Every completed topic brings you closer to your goal.</p>
+
+        <h3 style="margin-top:20px;">Your Subjects</h3>
+
+        {% for subject in subjects %}
+            <p style="margin-top:10px;">📚 {{ subject }}</p>
+        {% else %}
+            <p class="empty">No subjects added yet.</p>
+        {% endfor %}
+
+    </section>
+
+    <footer style="text-align:center;padding:20px;color:#888;">
+        Student Study Planner | Made with Python and Flask
+    </footer>
+
+</main>
+</div>
+
+<script>
+
+// POMODORO TIMER
+
+let timeLeft = 25 * 60;
+let timerInterval = null;
+
+function showTime() {
+
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    document.getElementById("timer").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+function startTimer() {
+
+    if (timerInterval !== null) return;
+
+    document.getElementById("timer-message").textContent =
+        "Focus on your studies!";
+
+    timerInterval = setInterval(function() {
+
+        if (timeLeft > 0) {
+            timeLeft--;
+            showTime();
+        } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            document.getElementById("timer-message").textContent =
+                "Focus session completed! Take a short break.";
+
+            alert("Congratulations! Your focus session is complete.");
+
+        }
+
+    }, 1000);
+}
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    document.getElementById("timer-message").textContent =
+        "Timer paused. Resume when ready.";
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    timeLeft = 25 * 60;
+
+    showTime();
+
+    document.getElementById("timer-message").textContent =
+        "Timer reset. Ready for a new session!";
+}
+
+
+// STUDY NOTES
+
+const notesArea = document.getElementById("studyNotes");
+
+notesArea.value = localStorage.getItem("studyPlannerNotes") || "";
+
+function saveNotes() {
+
+    localStorage.setItem(
+        "studyPlannerNotes",
+        notesArea.value
+    );
+
+    document.getElementById("note-message").textContent =
+        "Notes saved successfully!";
+}
+
+
+// SIDEBAR ACTIVE LINK
+
+document.querySelectorAll(".sidebar nav a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        document.querySelectorAll(".sidebar nav a")
+            .forEach(item => item.classList.remove("active"));
+
+        this.classList.add("active");
+
+    });
+
+});
+
+showTime();
+
+</script>
+
+</body>
+</html>
